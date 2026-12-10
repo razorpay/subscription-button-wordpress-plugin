@@ -131,7 +131,7 @@ class RZP_Subscription_Button extends WP_List_Table
 
     function column_title($item) 
     {
-        $paged = isset($_REQUEST['paged']) ? $_REQUEST['paged'] : 1;
+        $paged = isset($_REQUEST['paged']) ? absint($_REQUEST['paged']) : 1;
         $actions = array(
             'view'      => sprintf('<a href="?page=%s&btn=%s&paged=%s">View</a>','rzp_subscription_button_view', $item['id'], $paged),
         );

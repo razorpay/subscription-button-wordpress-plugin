@@ -27,7 +27,7 @@ class RZP_View_Subscription_Button_Templates
             wp_die("This page consist some request parameters to view response");
         }
 
-        $pagenum = $_REQUEST['paged'];
+        $pagenum = isset($_REQUEST['paged']) ? absint($_REQUEST['paged']) : 1;
         $previous_page_url = admin_url('admin.php?page=razorpay_Subscription_button&paged='.$pagenum);
         $button_detail = $this->fetch_button_detail(sanitize_text_field($_REQUEST['btn']));
         
