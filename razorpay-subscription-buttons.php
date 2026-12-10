@@ -4,7 +4,7 @@
  * Plugin Name: Razorpay Subscription Button
  * Plugin URI:  https://github.com/razorpay/subscription-button-wordpress-plugin
  * Description: Razorpay Subscription Button
- * Version:     1.0.4
+ * Version:     1.0.5
  * Author:      Razorpay
  * Author URI:  https://razorpay.com
  */
