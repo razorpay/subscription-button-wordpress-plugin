@@ -2,7 +2,7 @@
 Contributors: razorpay
 Tags: razorpay, payments, india, ecommerce
 Tested up to: 6.7
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,10 @@ These are the features that you will get without any premium paywalls
 6. Choose Subscription Button using the drop down button.
 
 == Changelog ==
+
+= 1.0.5 =
+* Security: Fixed a reflected XSS vulnerability via the `paged` parameter on the subscription button list and detail pages (STRIX-17805, STRIX-17671)
+* Security: Fixed a reflected XSS vulnerability via the view-filter links on the subscription button list page (STRIX-17731)
 
 = 1.0.4 =
 * Updated SDK to 2.9.0
