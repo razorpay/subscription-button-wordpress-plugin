@@ -66,7 +66,7 @@ class RZP_View_Subscription_Button_Templates
                             <div class="col-sm-8 panel-value">'.esc_html($button_detail['created_at']).'</div>
                         </div>
                     </div>
-                    <div class="col-md-7"><b>Subscription Plans</b>'.$button_detail['html_content_item'].'</div>
+                    <div class="col-md-7"><b>Subscription Plans</b>'.wp_kses_post($button_detail['html_content_item']).'</div>
                 </div>          
             </div>
                   
