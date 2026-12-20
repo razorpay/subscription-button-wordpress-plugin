@@ -69,7 +69,7 @@ class RZP_Subscription_Button extends WP_List_Table
             case 'total_sales':
             case 'created_at':
             case 'status':
-                return $item[$column_name];
+                return esc_html($item[$column_name]);
             default:
                 return print_r($item, true) ; //Show the whole array for troubleshooting purposes
         }
@@ -133,10 +133,10 @@ class RZP_Subscription_Button extends WP_List_Table
     {
         $paged = isset($_REQUEST['paged']) ? absint($_REQUEST['paged']) : 1;
         $actions = array(
-            'view'      => sprintf('<a href="?page=%s&btn=%s&paged=%s">View</a>','rzp_subscription_button_view', $item['id'], $paged),
+            'view'      => sprintf('<a href="%s">View</a>', esc_url(admin_url('admin.php?page=rzp_subscription_button_view&btn=' . rawurlencode($item['id']) . '&paged=' . $paged))),
         );
 
-        return sprintf('%1$s %2$s', $item['title'], $this->row_actions($actions, $always_visible = true));
+        return sprintf('%1$s %2$s', esc_html($item['title']), $this->row_actions($actions, $always_visible = true));
     }
 
     /**
@@ -203,7 +203,7 @@ class RZP_Subscription_Button extends WP_List_Table
             $message = $e->getMessage();
 
             wp_die('<div class="error notice">
-                    <p>RAZORPAY ERROR: Payment button fetch failed with the following message: '.$message.'</p>
+                    <p>RAZORPAY ERROR: Payment button fetch failed with the following message: '.esc_html($message).'</p>
                  </div>'); 
         }
         if ($buttons) 
