@@ -266,7 +266,9 @@ class Edit extends Component {
         null,
         ''
       );
-    if(buttonId) {
+    // Only build markup for a well-formed Razorpay button ID; the ID is
+    // concatenated into the HTML stored in buttonContent.
+    if(buttonId && /^[A-Za-z0-9_]+$/.test(buttonId)) {
       const formConstruct = React.createElement("form", null, 
         React.createElement("script", {
           src: "https://cdn.razorpay.com/static/widget/subscription-button.js",
@@ -377,6 +379,8 @@ const { registerBlockType } = wp.blocks;
 
 
 
+const RZP_BUTTON_CONTENT_PATTERN = /^<form><script src="https:\/\/cdn\.razorpay\.com\/static\/widget\/subscription-button\.js" data-plugin ="wordpress_[A-Za-z0-9.\-]*" data-subscription_button_id="[A-Za-z0-9_]+"> <\/script> <\/form>$/;
+
 wp.blocks.registerBlockType('razorpay/subscription-button', {
   title: 'Razorpay: Subscription Buttons',
   description: 'Select a button below to add it to your page.',
@@ -404,10 +408,16 @@ wp.blocks.registerBlockType('razorpay/subscription-button', {
   edit: _edit__WEBPACK_IMPORTED_MODULE_0__["default"],
   
   save: function(props) {
-    
+    // buttonContent is a block attribute stored in post content, so it can be
+    // edited to arbitrary HTML. Render it only when it is exactly the button
+    // snippet that edit() generates; otherwise render nothing. Legitimate
+    // content passes unchanged, so existing posts still validate.
+    const content = props.attributes.buttonContent;
+    const safeContent = (typeof content === 'string' && RZP_BUTTON_CONTENT_PATTERN.test(content)) ? content : '';
+
     return wp.element.createElement( 'p', {
           dangerouslySetInnerHTML: {
-              __html: props.attributes.buttonContent
+              __html: safeContent
           }
       } );
   }
